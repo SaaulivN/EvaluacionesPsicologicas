@@ -1,5 +1,7 @@
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Coleccion {
     private ArrayList<Instrumento> instrumentos;
@@ -17,65 +19,93 @@ public class Coleccion {
     }
 
     public boolean eliminarPorClave (int clave) {
-        for (int i = 0; i < instrumentos.size(); i++) {
-            if (instrumentos.get(i).getClave() == clave) {
-                instrumentos.remove(i);
-                System.out.println("Instrumento eliminado con exito.");
-                return true;
-            }
-        }
-        return false;
+        return instrumentos.stream()
+                .filter(i -> i.getClave() == clave)
+                .findFirst()
+                .map(i -> {
+                    instrumentos.remove(i);
+                    System.out.println("Instrumento eliminado con exito.");
+                    return true;
+                })
+                .orElse(false);
     }
 
     public void buscarPorAutor (String autor) {
-        boolean encontrado = false;
-        for (int i = 0; i < instrumentos.size(); i++) {
-            if (instrumentos.get(i).getAutor().equalsIgnoreCase(autor)) {
-                System.out.println(instrumentos.get(i).toString());
-                encontrado = true;
-            }
-        }
-        if (!encontrado) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.getAutor().equalsIgnoreCase(autor))
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
             System.out.println("No se encontraron instrumentos del autor: " + autor);
+        } else {
+            encontrados.forEach(System.out::println);
         }
     }
 
     public void buscarPorTipo (Tipo tipo) {
-        boolean encontrado = false;
-        for (int i = 0; i < instrumentos.size(); i++) {
-            if (instrumentos.get(i).getTipo() == tipo) {
-                System.out.println(instrumentos.get(i).toString());
-                encontrado = true;
-            }
-        }
-        if (!encontrado) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.getTipo() == tipo)
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
             System.out.println("No se encontraron instrumentos del tipo: " + tipo);
+        } else {
+            encontrados.forEach(System.out::println);
+        }
+    }
+
+    public void buscarPorFinalidad(Finalidad finalidad) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.getFinalidad() == finalidad)
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
+            System.out.println("No se encontraron instrumentos con finalidad: " + finalidad);
+        } else {
+            encontrados.forEach(System.out::println);
+        }
+    }
+
+    public void buscarPorValidezYConfiabilidad(boolean validez, int minConfiabilidad) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.isValidado() == validez)
+                .filter(i -> i.getConfiabilidad() >= minConfiabilidad)
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
+            System.out.println("No se encontraron instrumentos con validez=" + validez + " y confiabilidad>=" + minConfiabilidad);
+        } else {
+            encontrados.forEach(System.out::println);
+        }
+    }
+
+    public void buscarPorCondicionYValidados(Tipo condicion, boolean validados) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.getTipo() == condicion)
+                .filter(i -> i.isValidado() == validados)
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
+            System.out.println("No se encontraron instrumentos para condicion=" + condicion + " y validados=" + validados);
+        } else {
+            encontrados.forEach(System.out::println);
         }
     }
 
     public void buscarPorForma (Forma forma) {
-        boolean encontrado = false;
-        for (int i = 0; i < instrumentos.size(); i++) {
-            if (instrumentos.get(i).getForma() == forma) {
-                System.out.println(instrumentos.get(i).toString());
-                encontrado = true;
-            }
-        }
-        if (!encontrado) {
+        List<Instrumento> encontrados = instrumentos.stream()
+                .filter(i -> i.getForma() == forma)
+                .collect(Collectors.toList());
+        if (encontrados.isEmpty()) {
             System.out.println("No se encontraron instrumentos de la forma: " + forma);
+        } else {
+            encontrados.forEach(System.out::println);
         }
     }
 
     public void mostrarValidados() {
-        boolean encontrado = false;
-        for (int i = 0; i < instrumentos.size(); i++) {
-            if (instrumentos.get(i).isValidado()) {
-                System.out.println(instrumentos.get(i).toString());
-                encontrado = true;
-            }
-        }
-        if (!encontrado) {
+        List<Instrumento> validados = instrumentos.stream()
+                .filter(Instrumento::isValidado)
+                .collect(Collectors.toList());
+        if (validados.isEmpty()) {
             System.out.println("No se encontraron instrumentos validados.");
+        } else {
+            validados.forEach(System.out::println);
         }
     }
 

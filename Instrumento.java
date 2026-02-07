@@ -7,6 +7,7 @@ public class Instrumento {
     private int cita;
     private Tipo tipo;
     private Forma forma;
+    private Finalidad finalidad;
 
     public Instrumento() {
         this.nombre = "Desconocido";
@@ -17,9 +18,10 @@ public class Instrumento {
         this.cita = 0;
         this.tipo = Tipo.ESTRES;
         this.forma = Forma.CUESTIONARIO;
+        this.finalidad = Finalidad.IDENTIFICAR;
     }
 
-    public Instrumento(String nombre, String autor, boolean validez, int confiabilidad, int clave, int cita, Tipo tipo, Forma forma) {
+    public Instrumento(String nombre, String autor, boolean validez, int confiabilidad, int clave, int cita, Tipo tipo, Forma forma, Finalidad finalidad) {
         this.nombre = nombre;
         this.autor = autor;
         this.validez = validez;
@@ -28,6 +30,7 @@ public class Instrumento {
         this.cita = cita;
         this.tipo = tipo;
         this.forma = forma;
+        this.finalidad = finalidad;
     }
 
     public String getNombre() {
@@ -40,6 +43,10 @@ public class Instrumento {
 
     public Forma getForma() {
         return forma;
+    }
+
+    public Finalidad getFinalidad() {
+        return finalidad;
     }
 
     public String getAutor() {
@@ -73,6 +80,7 @@ public class Instrumento {
                 ", cita=" + cita +
                 ", tipo=" + tipo +
                 ", forma=" + forma +
+                ", finalidad=" + finalidad +
                 '}';
     }
 }
